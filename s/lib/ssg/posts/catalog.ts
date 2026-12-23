@@ -14,7 +14,7 @@ export function prepareCatalog(posts: Post[], limit = 5): Catalog {
 		const url = `${consts.origin}/d/${post.slug}/`
 		allPosts.set(id, {
 			url,
-			image: url + post.banner,
+			image: post.banner && url + post.banner,
 			title: post.title,
 			summary: post.summary,
 			author: post.author,

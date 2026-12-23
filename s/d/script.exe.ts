@@ -10,18 +10,18 @@ import {prepareCatalog} from "../lib/ssg/posts/catalog.js"
 export default exe(import.meta.url, async orb => {
 	const posts = await loadPosts("s/d/posts", getEnv())
 
-	const index = orb.module("index.html")
-	await write(index, await devlogListing(posts)({root: orb.root, output: index}))
+	const indexPath = orb.module("index.html")
+	await write(indexPath, await devlogListing(posts)({root: orb.root, output: indexPath}))
 
 	for (const post of posts) {
 		const {files, dirs} = await list(post.dir)
-		const output = orb.module(post.slug, "index.html")
-		await write(output, await devlogPost(post)({root: orb.root, output}))
+		const postPagePath = orb.module(post.slug, "index.html")
+		await write(postPagePath, await devlogPost(post)({root: orb.root, output: postPagePath}))
 
 		for (const entry of [...files, ...dirs])
 			await cp(
 				join(post.dir, entry),
-				output(entry).value,
+				postPagePath(entry).value,
 				{recursive: true},
 			)
 	}
