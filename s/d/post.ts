@@ -1,38 +1,30 @@
 
-import {html, template} from "@e280/scute"
+import {html, Post, template} from "@e280/scute"
 import {webpage} from "../lib/ssg/webpage.js"
-import {Post} from "../lib/ssg/posts/types.js"
 import {xTags} from "../lib/ssg/posts/x-tags.js"
 import {xAuthor} from "../lib/ssg/posts/x-author.js"
 
 export const devlogPost = (post: Post) => template(
 	import.meta.url,
 	async orb => {
-		const imageUrl = post.image
-			? orb.url(`@/${post.image}`, true)
-			: orb.url(`/assets/bannerbg.webp`, true)
+		const imageUrl = post.banner
+			? orb.url(orb.output(post.banner), {rooted: true})
+			: undefined
 
-		return orb.place(webpage({
+		return orb.include(webpage({
 			zone: "devlog",
-			type: "article",
 			title: post.title,
 			description: post.summary,
-
-			image: post.image
-				? imageUrl
-				: undefined,
-
-			head: html`
-				<meta property="article:section" content="devlog"/>
-				<meta property="article:published_time" content="${new Date(post.time).toISOString()}"/>
-				${post.tags.map(tag => html`
-					<meta property="article:tag" content="${tag}"/>
-				`)}
-			`,
+			image: imageUrl,
+			article: {
+				section: "devlog",
+				publishedTime: post.time,
+				tags: post.tags,
+			},
 
 			content: html`
 				<main class=devlog-post benev-slice x-spacious>
-					${post.image
+					${imageUrl
 						? html`<img src="${imageUrl}" alt=""/>`
 						: null}
 

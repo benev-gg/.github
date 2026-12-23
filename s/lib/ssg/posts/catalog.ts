@@ -1,7 +1,8 @@
 
+import {Post} from "@e280/scute"
 import {dedupe, got, guarantee} from "@e280/stz"
 import {consts} from "../../../consts.js"
-import {Catalog, Post, CatalogPost} from "./types.js"
+import {Catalog, CatalogPost} from "./types.js"
 import {sortByTime} from "../../utils/sort-by-time.js"
 
 export function prepareCatalog(posts: Post[], limit = 5): Catalog {
@@ -13,7 +14,7 @@ export function prepareCatalog(posts: Post[], limit = 5): Catalog {
 		const url = `${consts.origin}/d/${post.slug}/`
 		allPosts.set(id, {
 			url,
-			image: url + post.image,
+			image: url + post.banner,
 			title: post.title,
 			summary: post.summary,
 			author: post.author,

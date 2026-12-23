@@ -14,8 +14,8 @@
 	"scripts": {
 		"start": "node x/server.js",
 		"link": "npm link ../web",
-		"build": "rm -rf x && mkdir x && tsc && scute -v",
-		"dev": "BENEV_DRAFTS=1 octo 'tsc -w' 'scute -v && scute -wv' 'hottie x'",
+		"build": "rm -rf x && mkdir x && tsc && scute -ev",
+		"dev": "BENEV_DRAFTS=1 octo 'tsc -w' 'scute -ewv' 'hottie x'",
 		"test": "exit 0",
 		"count": "find s -path '*/_archive' -prune -o -name '*.ts' -exec wc -l {} +"
 	},
@@ -30,8 +30,7 @@
 		"@e280/stz": "^0.5.0-3",
 		"compression": "^1.8.2",
 		"express": "^5.3.0",
-		"lit": "^3.3.3",
-		"micromark": "^4.0.3"
+		"lit": "^3.3.3"
 	},
 	"devDependencies": {
 		"@e280/hottie": "^0.1.9",
@@ -40,7 +39,6 @@
 		"@types/compression": "^1.8.1",
 		"@types/express": "^5.0.6",
 		"@types/node": "^26.6.12",
-		"smol-toml": "^1.9.1",
 		"typescript": "^7.1.2"
 	},
 	"homepage": "https://github.com/benev-gg/.github#readme",

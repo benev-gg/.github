@@ -4,7 +4,7 @@ import {consts} from "./consts.js"
 import {webpage} from "./lib/ssg/webpage.js"
 import {falryskCard} from "./lib/ssg/game-cards/falrysk.js"
 
-export default template(import.meta.url, async orb => orb.place(
+export default template(import.meta.url, async orb => orb.include(
 	webpage({
 		title: "benev.gg",
 		description: consts.description,
@@ -16,7 +16,7 @@ export default template(import.meta.url, async orb => orb.place(
 					<p>${consts.description}</p>
 				</header>
 
-				${falryskCard(orb)}
+				${orb.include(falryskCard)}
 			</main>
 		`,
 	})

@@ -1,6 +1,6 @@
 
 import {benevCssText, benevNav, Zone} from "@benev/web/ssg"
-import {template, html, socialCard, Html} from "@e280/scute"
+import {template, html, socialCard, ArticleCard, Html} from "@e280/scute"
 import {consts} from "../../consts.js"
 import {canonicalUrl} from "../utils/canonical-url.js"
 
@@ -9,9 +9,8 @@ export type PageOptions = {
 	description: string
 	zone: Zone
 	content: Html
-	head?: Html
 	image?: string
-	type?: "website" | "article"
+	article?: Pick<ArticleCard, "section" | "publishedTime" | "tags">
 }
 
 export const webpage = (options: PageOptions) => template(import.meta.url, async orb => html`
@@ -27,17 +26,18 @@ export const webpage = (options: PageOptions) => template(import.meta.url, async
 			<meta name="description" content="${options.description}"/>
 
 			${socialCard({
-				type: options.type ?? "website",
+				type: options.article ? "article" : "website",
 				title: `👼 ${options.title}`,
 				description: options.description,
 				themeColor: "#ebb935",
 				url: canonicalUrl(orb),
 				siteName: consts.domain,
 				image: consts.origin + (options.image ?? consts.favicon),
+				...options.article,
 			})}
 
-			<script type="module" src="${orb.hashurl('/main.bundle.min.js')}"></script>
-			<link rel="icon" href="${orb.hashurl(consts.favicon, true)}"/>
+			<script type="module" src="${orb.hashUrl(orb.root("main.bundled.js"))}"></script>
+			<link rel="icon" href="${orb.hashUrl(orb.root(consts.favicon), {rooted: true})}"/>
 			<style data-theme>
 				@layer base, basis, benev, x, app;
 				@layer base {
@@ -47,14 +47,12 @@ export const webpage = (options: PageOptions) => template(import.meta.url, async
 					}
 				}
 				${html.raw(benevCssText)}
-				${orb.inject("../../css/x.css")}
-				${orb.inject("../../css/app.css")}
-				${orb.inject("../../css/units/devlog/listing.css")}
-				${orb.inject("../../css/units/devlog/post.css")}
-				${orb.inject("../../css/units/gamelist.css")}
+				${orb.raw("../../css/x.css")}
+				${orb.raw("../../css/app.css")}
+				${orb.raw("../../css/units/devlog/listing.css")}
+				${orb.raw("../../css/units/devlog/post.css")}
+				${orb.raw("../../css/units/gamelist.css")}
 			</style>
-
-			${options.head}
 		</head>
 		<body>
 			<benev-menu>

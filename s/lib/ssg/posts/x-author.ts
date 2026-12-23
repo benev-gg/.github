@@ -1,6 +1,5 @@
 
-import {html} from "@e280/scute"
-import {Post} from "./types.js"
+import {html, Post} from "@e280/scute"
 import {avatar} from "../../utils/avatar.js"
 import {nicedate, nicetime} from "../../utils/nicedate.js"
 
